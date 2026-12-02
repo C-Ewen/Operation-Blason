@@ -45,12 +45,6 @@ public class TriSelection {
         }
     }
 
-    /**
-     * Tri « express » avec la méthode toute faite de Java (ajouté par Kevin : « pourquoi se fatiguer ? »).
-     */
-    public static void trierAvecJava(double[] tableau) {
-        Arrays.sort(tableau);
-    }
 
     /**
      * NOUVEAU tableau trié par ordre décroissant (la meilleure moyenne d'abord) ; le tableau reçu n'est pas modifié.
