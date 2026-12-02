@@ -36,8 +36,13 @@ public class TriSelection {
     /**
      * Trie le tableau par ordre croissant, sur place (tri par sélection).
      * À COMPLÉTER.
+     * IMPACT EQUIPE : Ewen - ajout du code pour trier le tableau par ordre croissant.
      */
     public static void trierCroissant(double[] tableau) {
+        for (int i = 0; i < tableau.length; i++) {
+            int min = indiceDuMinimum(tableau, i);
+            echanger(tableau, i, min);
+        }
     }
 
     /**
