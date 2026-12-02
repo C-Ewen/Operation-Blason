@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.*;
 
 /**
  * Lot 4 « Les trajets » : guider les visiteurs dans l'école avec le parcours en largeur (cours, chapitre 6).
@@ -12,19 +13,34 @@ import java.util.Set;
  */
 public class PlanEcole {
 
-    /** Salles voisines d'une salle ; liste vide si la salle n'est pas dans le plan (fourni). */
+    /** Salles voisines d'une salle ; liste vide si la salle n'est pas dans le plan (fourni).*/
     public static List<String> voisines(Map<String, List<String>> plan, String salle) {
         return plan.getOrDefault(salle, List.of());
     }
 
+
     /**
      * Existe-t-il un chemin de depart à arrivee, en passant par autant de salles que nécessaire ?
+     * IMPACT EQUIPE MATTEO : Cela permet de suivre le chemin aussi loin que nécessaire : voisine de la voisine de la voisine…
      */
     public static boolean existeChemin(Map<String, List<String>> plan, String depart, String arrivee) {
-        if (depart.equals(arrivee)) {
+        return existeChemin(plan, depart, arrivee, new HashSet<>());
+    }
+
+    private static boolean existeChemin(Map<String, List<String>> plan, String courante,
+                                        String arrivee, Set<String> visitees) {
+        if (courante.equals(arrivee)) {
             return true;
         }
-        return voisines(plan, depart).contains(arrivee);
+        if (!visitees.add(courante)) {   // déjà explorée : on évite la boucle
+            return false;
+        }
+        for (String voisine : voisines(plan, courante)) {
+            if (existeChemin(plan, voisine, arrivee, visitees)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
