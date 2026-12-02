@@ -17,7 +17,7 @@ public class TriRapide {
     public static List<Integer> petits(List<Integer> liste, int pivot) {
         List<Integer> resultat = new ArrayList<>();
         for (int valeur : liste) {
-            if (valeur < pivot) {
+            if (valeur <= pivot) {
                 resultat.add(valeur);
             }
         }

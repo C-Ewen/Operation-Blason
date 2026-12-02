@@ -51,7 +51,6 @@ public class TriSelection {
      * À COMPLÉTER.
      */
     public static double[] classementDecroissant(double[] moyennes) {
-
         return new double[0];
     }
 }
