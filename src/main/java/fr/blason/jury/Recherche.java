@@ -7,6 +7,9 @@ package fr.blason.jury;
 public class Recherche {
 
     /** Recherche simple, case par case (fournie : elle sert de point de comparaison). */
+    /**IMPACT EQUIPE:djeneba - — j'ai conserver le code dedépart
+     */
+
     public static int rechercheSimple(int[] numeros, int cible) {
         for (int i = 0; i < numeros.length; i++) {
             if (numeros[i] == cible) {
@@ -19,11 +22,18 @@ public class Recherche {
     /**
      * Recherche binaire dans un tableau trié par ordre croissant.
      */
+
+    /**IMPACT EQUIPE:djeneba - — comptes les notes qui atteingne ou dépassent le seuil
+     * j'ai fais tout le code
+            */
+
     public static int rechercheBinaire(int[] numerosTries, int cible) {
         int bas = 0;
         int haut = numerosTries.length - 1;
-        while (bas < haut) {
+
+        while (bas <= haut) {
             int milieu = (bas + haut) / 2;
+
             if (numerosTries[milieu] == cible) {
                 return milieu;
             }
@@ -35,6 +45,7 @@ public class Recherche {
         }
         return -1;
     }
+
 
     /**
      * Recherche « au hasard » : tire des cases au hasard jusqu'à tomber sur la cible (idée de Kevin, « parfois ça
@@ -56,6 +67,43 @@ public class Recherche {
      * À COMPLÉTER.
      */
     public static int nombreEssais(int[] numerosTries, int cible) {
-        return 0;
+        int bas = 0;
+
+        int haut = numerosTries.length - 1;
+
+        int essais = 0;
+
+        while (bas <= haut) {
+
+            int milieu = bas + (haut - bas) / 2;
+
+            essais++;
+
+            if (numerosTries[milieu] == cible) {
+
+                return essais;
+
+            }
+
+            if (numerosTries[milieu] < cible) {
+
+                bas = milieu + 1;
+
+            } else {
+
+                haut = milieu - 1;
+
+            }
+
+        }
+
+        return essais;
+
     }
+
 }
+
+
+
+
+
