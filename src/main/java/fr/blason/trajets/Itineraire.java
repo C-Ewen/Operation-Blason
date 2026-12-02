@@ -68,7 +68,7 @@ public class Itineraire {
     /**
      * Villes du trajet le plus rapide, de depart à arrivee compris ; liste vide si l'arrivée est inatteignable.
      * À COMPLÉTER.
-     * IMPACT EQUIPE MATTEO : On réutilise durees et on remonte le chemin à l'envers, de l'arrivée vers le départ.
+     * IMPACT EQUIPE MATTEO : Je réutilise durees et je remonte le chemin à l'envers, de l'arrivée vers le départ.
      */
     public static List<String> itineraire(Map<String, Map<String, Integer>> routes, String depart, String arrivee) {
         Map<String, Integer> durees = durees(routes, depart);
@@ -102,8 +102,20 @@ public class Itineraire {
     /**
      * Durée totale d'un trajet donné ville par ville ; -1 si une des routes n'existe pas ; 0 pour 0 ou 1 ville.
      * À COMPLÉTER.
+     * IMPACT EQUIPE MATTEO : j'additionne simplement la durée de chaque route entre deux villes consécutives.
      */
     public static int dureeTotale(Map<String, Map<String, Integer>> routes, List<String> villes) {
-        return 0;
+        int total = 0;
+
+        for (int i = 0; i < villes.size() - 1; i++) {
+            String a = villes.get(i);
+            String b = villes.get(i + 1);
+
+            if (!routes.containsKey(a) || !routes.get(a).containsKey(b)) {
+                return -1;
+            }
+            total += routes.get(a).get(b);
+        }
+        return total;
     }
 }
