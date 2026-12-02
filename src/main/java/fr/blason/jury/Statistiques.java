@@ -37,6 +37,8 @@ public class Statistiques {
 
         /**
          *IMPACT EQUIPE:djeneba - — parcourt toutes les notes et conserves la plus grande;
+         * j'ai mis la condition lorsque le tableau est vide ,j'ai mis le code pour prndre l'indice 1 comme la meilleure note
+         * j'ai enlevé le -1 qu'il avait ici  for (int i = 1; i < notes.length -1 ; i++)  et la for (int i = 1 c'était i=0
          */
 
     public static double meilleureNote(double[] notes) {
