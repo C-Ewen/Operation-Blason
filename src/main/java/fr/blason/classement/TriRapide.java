@@ -13,6 +13,7 @@ public class TriRapide {
 
     /**
      * Valeurs de la liste inférieures OU ÉGALES au pivot, dans leur ordre d'origine.
+     * IMPACT EQUIPE : Ewen — correction du code pour afficher le bon résultat.
      */
     public static List<Integer> petits(List<Integer> liste, int pivot) {
         List<Integer> resultat = new ArrayList<>();
@@ -27,9 +28,16 @@ public class TriRapide {
     /**
      * Valeurs de la liste strictement supérieures au pivot, dans leur ordre d'origine.
      * À COMPLÉTER.
+     * IMPACT EQUIPE : Ewen — Ajout du code pour créer une liste des nombre supérieur au pivot.
      */
     public static List<Integer> grands(List<Integer> liste, int pivot) {
-        return new ArrayList<>();
+        List<Integer> resultat = new ArrayList<>();
+        for (int valeur : liste) {
+            if (valeur > pivot) {
+                resultat.add(valeur);
+            }
+        }
+        return resultat;
     }
 
     /**
