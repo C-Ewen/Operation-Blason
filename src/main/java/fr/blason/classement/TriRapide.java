@@ -57,15 +57,6 @@ public class TriRapide {
     }
 
     /**
-     * Tri des scores avec Collections.sort (ajouté par Kevin pendant la démo, « ça marche, non ? »).
-     */
-    public static List<Integer> trierAvecCollections(List<Integer> scores) {
-        List<Integer> copie = new ArrayList<>(scores);
-        Collections.sort(copie);
-        return copie;
-    }
-
-    /**
      * Médiane des scores : la valeur du milieu de la liste triée ; avec un nombre pair de scores, la moyenne des
      * deux valeurs du milieu ; 0 si la liste est vide.
      * À COMPLÉTER.
