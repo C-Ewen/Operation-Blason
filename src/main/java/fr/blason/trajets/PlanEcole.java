@@ -91,8 +91,38 @@ public class PlanEcole {
     /**
      * Salles traversées par le chemin le plus court, de depart à arrivee compris ; liste vide si aucun chemin.
      * À COMPLÉTER.
+     * IMPACT EQUIPE MATTEO : C'est le même parcours en largeur que pour distance,
+     * mais au lieu de retenir la distance de chaque salle, on retient d'où on vient (la salle « parente »).
+     * Une fois l'arrivée atteinte, on remonte de parent en parent jusqu'au départ pour reconstruire le chemin.
      */
     public static List<String> chemin(Map<String, List<String>> plan, String depart, String arrivee) {
+        Map<String, String> parent = new HashMap<>();
+        Deque<String> afaire = new ArrayDeque<>();
+
+        parent.put(depart, null);
+        afaire.add(depart);
+
+        while (!afaire.isEmpty()) {
+            String courante = afaire.poll();
+
+            if (courante.equals(arrivee)) {
+                List<String> resultat = new ArrayList<>();
+                String s = arrivee;
+                while (s != null) {
+                    resultat.add(s);
+                    s = parent.get(s);
+                }
+                Collections.reverse(resultat);
+                return resultat;
+            }
+
+            for (String voisine : voisines(plan, courante)) {
+                if (!parent.containsKey(voisine)) {
+                    parent.put(voisine, courante);
+                    afaire.add(voisine);
+                }
+            }
+        }
         return new ArrayList<>();
     }
 
