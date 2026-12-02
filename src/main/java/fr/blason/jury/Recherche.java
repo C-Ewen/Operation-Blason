@@ -68,6 +68,7 @@ public class Recherche {
      * qu'elle est absente.
      /**IMPACT EQUIPE:djeneba - — j'ai  fait tout le code j'ai examiné chaque milieu pendant la recherche binaire
      */
+
     public static int nombreEssais(int[] numerosTries, int cible) {
         int bas = 0;
 
