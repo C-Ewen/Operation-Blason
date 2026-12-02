@@ -77,8 +77,20 @@ public class Statistiques {
      * Nombre de notes comprises entre min et max (bornes incluses).
      * À COMPLÉTER.
      */
+    /**
+     *IMPACT EQUIPE:djeneba - — Vérifie la mention la plus élévée et la plus basse
+     * j'ai fais tout le code
+     */
+
     public static int nombreDeNotesEntre(double[] notes, double min, double max) {
-        return 0;
+        int compteur = 0;
+        for(int i =0; i< notes.length ; i++) {
+            if (notes[i]>=min && notes[i]<=max){
+                compteur++;
+            }
+        }
+        return compteur;
+
     }
 
     /**
