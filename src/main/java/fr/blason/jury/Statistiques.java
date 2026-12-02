@@ -8,20 +8,43 @@ public class Statistiques {
     /**
      * Moyenne des notes ; 0 si le tableau est vide.
      */
-    public static double moyenne(double[] notes) {
-        int somme = 0;
-        for (int i = 0; i < notes.length; i++) {
-            somme += notes[i];
-        }
-        return somme / notes.length;
-    }
 
+    /**
+     *IMPACT EQUIPE:djeneba - — somme dans un double et tableau vide traité avant la division.
+     * j'ai créer la variable double pour stocker la moyenne , j'ai changer le type de somme c'était int,j'ai ajouter la condition if (notes.length == 0) {
+     *             return 0; enfin j'ai afficher la moyenne avec la bonne formule  moyenne = somme / notes.length;
+     *             return moyenne;.
+     */
+
+
+
+    public static double moyenne(double[] notes) {
+        double moyenne;
+        double somme = 0;
+        if (notes.length == 0) {
+            return 0;
+        } else {
+            for (int i = 0; i < notes.length; i++) {
+                somme += notes[i];
+            }
+            moyenne = somme / notes.length;
+            return moyenne;
+        }
+    }
     /**
      * Plus haute note du tableau ; 0 si le tableau est vide.
      */
+
+        /**
+         *IMPACT EQUIPE:djeneba - — parcourt toutes les notes et conserves la plus grande;
+         */
+
     public static double meilleureNote(double[] notes) {
-        double meilleure = 0;
-        for (int i = 0; i < notes.length - 1; i++) {
+        if (notes.length==0){
+            return 0;
+        }
+        double meilleure = notes[0] ;
+        for (int i = 1; i < notes.length ; i++) {
             if (notes[i] > meilleure) {
                 meilleure = notes[i];
             }
