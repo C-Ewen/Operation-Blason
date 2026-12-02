@@ -46,9 +46,9 @@ public class PlanEcole {
     /**
      * Nombre minimal de portes à franchir de depart à arrivee ; -1 s'il n'existe aucun chemin.
      * À COMPLÉTER.
-     * IMPACT EQUIPE MATTEO : On part du départ avec une distance de 0.
-     * On regarde les voisines : elles sont à +1 porte. Puis les voisines des voisines : +2, etc. (c'est la file qui garantit l'ordre « les plus proches d'abord »).
-     * Dès qu'on tombe sur l'arrivée, on renvoie sa distance. Si on a tout exploré sans la trouver : -1.
+     * IMPACT EQUIPE MATTEO : Je part du départ avec une distance de 0.
+     * Je regarde les voisines : elles sont à +1 porte. Puis les voisines des voisines : +2, etc. (c'est la file qui garantit l'ordre « les plus proches d'abord »).
+     * Dès que je  tombe sur l'arrivée, je renvoie sa distance. Si j'ai tout exploré sans la trouver : -1.
      */
     public static int distance(Map<String, List<String>> plan, String depart, String arrivee) {
         Map<String, Integer> dist = new HashMap<>();
@@ -92,8 +92,8 @@ public class PlanEcole {
      * Salles traversées par le chemin le plus court, de depart à arrivee compris ; liste vide si aucun chemin.
      * À COMPLÉTER.
      * IMPACT EQUIPE MATTEO : C'est le même parcours en largeur que pour distance,
-     * mais au lieu de retenir la distance de chaque salle, on retient d'où on vient (la salle « parente »).
-     * Une fois l'arrivée atteinte, on remonte de parent en parent jusqu'au départ pour reconstruire le chemin.
+     * mais au lieu de retenir la distance de chaque salle, je retient d'où on vient (la salle « parente »).
+     * Une fois l'arrivée atteinte, je remonte de parent en parent jusqu'au départ pour reconstruire le chemin.
      */
     public static List<String> chemin(Map<String, List<String>> plan, String depart, String arrivee) {
         Map<String, String> parent = new HashMap<>();
@@ -129,8 +129,30 @@ public class PlanEcole {
     /**
      * Nombre de salles (le départ non compris) que l'on atteint en franchissant au plus maxPortes portes.
      * À COMPLÉTER.
+     * C'est encore le même parcours en largeur que pour distance : je calcule la distance de chaque salle depuis le départ.
+     * Cette fois, je ne cherche pas une salle précise : je compte toutes les salles dont la distance est au plus maxPortes.
      */
     public static int nombreDeSallesProches(Map<String, List<String>> plan, String depart, int maxPortes) {
-        return 0;
+        Map<String, Integer> dist = new HashMap<>();
+        Deque<String> afaire = new ArrayDeque<>();
+
+        dist.put(depart, 0);
+        afaire.add(depart);
+
+        while (!afaire.isEmpty()) {
+            String courante = afaire.poll();
+
+            if (dist.get(courante) == maxPortes) {
+                continue;   // trop loin pour aller plus loin, on n'explore pas ses voisines
+            }
+
+            for (String voisine : voisines(plan, courante)) {
+                if (!dist.containsKey(voisine)) {
+                    dist.put(voisine, dist.get(courante) + 1);
+                    afaire.add(voisine);
+                }
+            }
+        }
+        return dist.size() - 1;   // on retire le départ
     }
 }
