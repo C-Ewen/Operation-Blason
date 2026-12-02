@@ -14,11 +14,13 @@ public class Itineraire {
 
     /**
      * Parmi les villes non traitées dont la durée est connue, celle qui a la PLUS PETITE durée ; null si aucune.
+     * IMPACT EQUIPE Matteo : l'erreur est : durees.get(ville) > durees.get(meilleure) le vrai resultat est :  durees.get(ville) < durees.get(meilleure)
      */
     public static String plusProche(Map<String, Integer> durees, Set<String> traitees) {
         String meilleure = null;
         for (String ville : durees.keySet()) {
-            if (!traitees.contains(ville) && (meilleure == null || durees.get(ville) > durees.get(meilleure))) {
+            if (!traitees.contains(ville)
+                    && (meilleure == null || durees.get(ville) < durees.get(meilleure))) {
                 meilleure = ville;
             }
         }
