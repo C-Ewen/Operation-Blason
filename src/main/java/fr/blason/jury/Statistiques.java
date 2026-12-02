@@ -103,6 +103,12 @@ public class Statistiques {
      * Mention du jury : « Très bien » (16 et plus), « Bien » (14 et plus), « Assez bien » (12 et plus),
      * « Passable » (10 et plus), sinon « Ajourné ».
      */
+    /**
+     *IMPACT EQUIPE:djeneba - — le bon ordre des différentes mentions
+     * j'ai changer la disposition de l'ordre
+     */
+
+
     public static String mention(double moyenne) {
         if (moyenne >= 16) {
             return "Très bien";
