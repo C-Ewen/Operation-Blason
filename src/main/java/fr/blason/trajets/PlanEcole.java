@@ -46,8 +46,31 @@ public class PlanEcole {
     /**
      * Nombre minimal de portes à franchir de depart à arrivee ; -1 s'il n'existe aucun chemin.
      * À COMPLÉTER.
+     * IMPACT EQUIPE MATTEO : On part du départ avec une distance de 0.
+     * On regarde les voisines : elles sont à +1 porte. Puis les voisines des voisines : +2, etc. (c'est la file qui garantit l'ordre « les plus proches d'abord »).
+     * Dès qu'on tombe sur l'arrivée, on renvoie sa distance. Si on a tout exploré sans la trouver : -1.
      */
     public static int distance(Map<String, List<String>> plan, String depart, String arrivee) {
+        Map<String, Integer> dist = new HashMap<>();
+        Deque<String> afaire = new ArrayDeque<>();
+
+        dist.put(depart, 0);
+        afaire.add(depart);
+
+        while (!afaire.isEmpty()) {
+            String courante = afaire.poll();
+
+            if (courante.equals(arrivee)) {
+                return dist.get(courante);
+            }
+
+            for (String voisine : voisines(plan, courante)) {
+                if (!dist.containsKey(voisine)) {
+                    dist.put(voisine, dist.get(courante) + 1);
+                    afaire.add(voisine);
+                }
+            }
+        }
         return -1;
     }
 
