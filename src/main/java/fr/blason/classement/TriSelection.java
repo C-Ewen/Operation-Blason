@@ -11,9 +11,16 @@ public class TriSelection {
     /**
      * Indice de la plus petite valeur du tableau, en cherchant à partir de l'indice debut.
      * À COMPLÉTER.
+     * IMPACT EQUIPE : Ewen — Ajout du code pour trouver me nombre le plus petit de la liste.
      */
     public static int indiceDuMinimum(double[] tableau, int debut) {
-        return debut;
+        int indiceMin = debut;
+            for (int i = debut + 1; i < tableau.length; i++){
+                if (tableau[i] < tableau[indiceMin]) {
+                    indiceMin = i;
+                }
+            }
+        return indiceMin;
     }
 
     /**
@@ -43,6 +50,7 @@ public class TriSelection {
      * À COMPLÉTER.
      */
     public static double[] classementDecroissant(double[] moyennes) {
+
         return new double[0];
     }
 }
