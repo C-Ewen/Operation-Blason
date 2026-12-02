@@ -23,8 +23,7 @@ public class Recherche {
      * Recherche binaire dans un tableau trié par ordre croissant.
      */
 
-    /**IMPACT EQUIPE:djeneba - — comptes les notes qui atteingne ou dépassent le seuil
-     * j'ai fais tout le code
+    /**IMPACT EQUIPE:djeneba - — j'ai corrigé la condition de boucle pour examiner également les dernières case possible
             */
 
     public static int rechercheBinaire(int[] numerosTries, int cible) {
@@ -50,7 +49,9 @@ public class Recherche {
     /**
      * Recherche « au hasard » : tire des cases au hasard jusqu'à tomber sur la cible (idée de Kevin, « parfois ça
      * va très vite »).
-     */
+     *  /**IMPACT EQUIPE:djeneba - — j'ai rien changer au code mais le code sert de point de comparaison
+     *             */
+
     public static int rechercheAuHasard(int[] numeros, int cible) {
         for (int essai = 0; essai < 1000; essai++) {
             int indice = (int) (Math.random() * numeros.length);
@@ -64,7 +65,7 @@ public class Recherche {
     /**
      * Nombre d'essais (de milieux regardés) de la recherche binaire pour trouver la cible, ou pour conclure
      * qu'elle est absente.
-     * À COMPLÉTER.
+     /**IMPACT EQUIPE:djeneba - — j'ai  fait tout le code j'ai examiné chaque milieu pendant la recherche binaire
      */
     public static int nombreEssais(int[] numerosTries, int cible) {
         int bas = 0;
