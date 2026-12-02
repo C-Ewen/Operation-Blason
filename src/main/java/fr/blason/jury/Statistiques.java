@@ -96,27 +96,31 @@ public class Statistiques {
     /**
      * Moyenne avec un bonus de 2 points pour tout le monde (ajoutée par Kevin, « pour faire plaisir au jury »).
      */
-    public static double moyenneAvecBonus(double[] notes) {
-        return moyenne(notes) + 2;
-    }
-
-    /**
+    /** j'ai supprimé parceque elle modifie artificiellement les résultats des étudiants
+     *
+     *
+     *
      * Mention du jury : « Très bien » (16 et plus), « Bien » (14 et plus), « Assez bien » (12 et plus),
      * « Passable » (10 et plus), sinon « Ajourné ».
      */
     public static String mention(double moyenne) {
-        if (moyenne >= 10) {
-            return "Passable";
+        if (moyenne >= 16) {
+            return "Très bien";
+        }
+
+        if (moyenne >= 14) {
+            return "Bien";
         }
         if (moyenne >= 12) {
             return "Assez bien";
         }
-        if (moyenne >= 14) {
-            return "Bien";
+
+
+        if (moyenne >= 10) {
+            return "Passable";
         }
-        if (moyenne >= 16) {
-            return "Très bien";
-        }
+
+
         return "Ajourné";
     }
 }
