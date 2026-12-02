@@ -31,21 +31,29 @@ public class TriRapide {
      * IMPACT EQUIPE : Ewen — Ajout du code pour créer une liste des nombre supérieur au pivot.
      */
     public static List<Integer> grands(List<Integer> liste, int pivot) {
-        List<Integer> resultat = new ArrayList<>();
+        List<Integer> grands = new ArrayList<>();
         for (int valeur : liste) {
             if (valeur > pivot) {
-                resultat.add(valeur);
+                grands.add(valeur);
             }
         }
-        return resultat;
+        return grands;
     }
 
     /**
      * Nouvelle liste triée par ordre croissant (tri rapide, pivot = premier élément).
      * À COMPLÉTER.
+     * IMPACT EQUIPE : Ewen — Ajout d'un code pour afficher la liste de valeurs triée.
      */
     public static List<Integer> trier(List<Integer> liste) {
-        return new ArrayList<>(liste);
+        if (liste.size() < 2) return new ArrayList<>(liste);
+
+        int pivot = liste.get(0);
+        List<Integer> reste = liste.subList(1, liste.size());
+        List<Integer> resultat = new ArrayList<>(trier(petits(reste,pivot)));
+        resultat.add(pivot);
+        resultat.addAll(trier(grands(reste,pivot)));
+        return resultat;
     }
 
     /**
