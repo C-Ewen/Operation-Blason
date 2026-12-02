@@ -25,10 +25,12 @@ public class TriSelection {
 
     /**
      * Échange le contenu des cases i et j.
+     * IMPACT EQUIPE : Ewen - correction du code d'échange de 2 valeurs.
      */
     public static void echanger(double[] tableau, int i, int j) {
+        double temporaire = tableau[i];
         tableau[i] = tableau[j];
-        tableau[j] = tableau[i];
+        tableau[j] = temporaire;
     }
 
     /**
