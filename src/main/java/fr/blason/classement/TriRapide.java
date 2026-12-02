@@ -60,9 +60,25 @@ public class TriRapide {
      * Médiane des scores : la valeur du milieu de la liste triée ; avec un nombre pair de scores, la moyenne des
      * deux valeurs du milieu ; 0 si la liste est vide.
      * À COMPLÉTER.
+     * IMPACT EQUIPE : Ewen — Ajout d'un code pour montrer la valeur médiane sur des listes pair et impair.
      */
     public static double mediane(List<Integer> scores) {
-        return 0;
+        if (scores.size() < 2) return 0;
+
+        int pivot = scores.get(0);
+        List<Integer> reste = scores.subList(1, scores.size());
+        List<Integer> resultat = new ArrayList<>(trier(petits(reste,pivot)));
+        resultat.add(pivot);
+        resultat.addAll(trier(grands(reste,pivot)));
+
+        double mediane = 0;
+        if (scores.size() % 2 == 0) {
+            mediane = (double) (resultat.get(scores.size() / 2) + resultat.get(scores.size() / 2 - 1)) / 2;
+            return mediane;
+        } else {
+            mediane = resultat.get(scores.size()/2);
+            return mediane;
+        }
     }
 
     /**
