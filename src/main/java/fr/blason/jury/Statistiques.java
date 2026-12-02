@@ -58,8 +58,19 @@ public class Statistiques {
      * Nombre de notes supérieures ou égales au seuil.
      * À COMPLÉTER.
      */
+    /**
+     *IMPACT EQUIPE:djeneba - — comptes les notes qui atteingne ou dépassent le seuil
+     * j'ai fais tout le code
+     */
+
     public static int nombreAdmis(double[] notes, double seuil) {
-        return 0;
+        int compteur = 0;
+        for(int i =0; i< notes.length ; i++) {
+            if (notes[i]>=seuil){
+                compteur++;
+            }
+        }
+        return compteur;
     }
 
     /**
