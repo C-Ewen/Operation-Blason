@@ -52,6 +52,7 @@ public class Recherche {
      *  /**IMPACT EQUIPE:djeneba - — j'ai rien changer au code mais le code sert de point de comparaison
      *             */
 
+
     public static int rechercheAuHasard(int[] numeros, int cible) {
         for (int essai = 0; essai < 1000; essai++) {
             int indice = (int) (Math.random() * numeros.length);
