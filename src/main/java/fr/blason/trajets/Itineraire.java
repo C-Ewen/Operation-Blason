@@ -73,6 +73,31 @@ public class Itineraire {
     public static List<String> itineraire(Map<String, Map<String, Integer>> routes, String depart, String arrivee) {
         Map<String, Integer> durees = durees(routes, depart);
 
+        // Arrivée inatteignable : liste vide
+        if (!durees.containsKey(arrivee)) {
+            return new ArrayList<>();
+        }
+
+        List<String> chemin = new ArrayList<>();
+        String courante = arrivee;
+        chemin.add(courante);
+
+        while (!courante.equals(depart)) {
+            for (String precedente : routes.keySet()) {
+                if (durees.containsKey(precedente)
+                        && routes.get(precedente).containsKey(courante)
+                        && durees.get(precedente) + routes.get(precedente).get(courante) == durees.get(courante)) {
+                    courante = precedente;
+                    chemin.add(courante);
+                    break;
+                }
+            }
+        }
+
+        Collections.reverse(chemin);
+        return chemin;
+    }
+
 
     /**
      * Durée totale d'un trajet donné ville par ville ; -1 si une des routes n'existe pas ; 0 pour 0 ou 1 ville.
