@@ -35,20 +35,6 @@ public class Itineraire {
         return new HashMap<>();
     }
 
-    /**
-     * Itinéraire « au hasard » : prend à chaque ville la première route venue (proposé par Kevin au chauffeur,
-     * qui a refusé).
-     */
-    public static List<String> itineraireAuHasard(Map<String, Map<String, Integer>> routes, String depart, String arrivee) {
-        List<String> trajet = new ArrayList<>();
-        String ville = depart;
-        trajet.add(ville);
-        while (!ville.equals(arrivee) && !routes.getOrDefault(ville, Map.of()).isEmpty() && trajet.size() < 20) {
-            ville = routes.get(ville).keySet().iterator().next();
-            trajet.add(ville);
-        }
-        return trajet;
-    }
 
     /**
      * Villes du trajet le plus rapide, de depart à arrivee compris ; liste vide si l'arrivée est inatteignable.

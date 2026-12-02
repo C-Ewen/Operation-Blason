@@ -1,7 +1,6 @@
 package fr.blason.classement;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 /**
@@ -38,15 +37,6 @@ public class TriRapide {
      */
     public static List<Integer> trier(List<Integer> liste) {
         return new ArrayList<>(liste);
-    }
-
-    /**
-     * Tri des scores avec Collections.sort (ajouté par Kevin pendant la démo, « ça marche, non ? »).
-     */
-    public static List<Integer> trierAvecCollections(List<Integer> scores) {
-        List<Integer> copie = new ArrayList<>(scores);
-        Collections.sort(copie);
-        return copie;
     }
 
     /**

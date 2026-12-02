@@ -36,19 +36,6 @@ public class Recherche {
         return -1;
     }
 
-    /**
-     * Recherche « au hasard » : tire des cases au hasard jusqu'à tomber sur la cible (idée de Kevin, « parfois ça
-     * va très vite »).
-     */
-    public static int rechercheAuHasard(int[] numeros, int cible) {
-        for (int essai = 0; essai < 1000; essai++) {
-            int indice = (int) (Math.random() * numeros.length);
-            if (numeros[indice] == cible) {
-                return indice;
-            }
-        }
-        return -1;
-    }
 
     /**
      * Nombre d'essais (de milieux regardés) de la recherche binaire pour trouver la cible, ou pour conclure
