@@ -17,13 +17,16 @@ public class Recursivite {
     /**
      * Somme des cases du tableau à partir de l'indice debut ; 0 s'il ne reste plus de case.
      * À COMPLÉTER.
-     * IMPACT EQUIPE : Ethan Wecksteen — La somme des entier d'un tableau en récursivité
+     * IMPACT EQUIPE : Ethan Wecksteen — La somme des entiers d'un tableau en récursivité
      */
     public static int somme(int[] tableau, int debut) {
+        /** Cas de base : si l'indice du debut est sur le dernier indice ou en dehors du
+         *tableau alors on renvoit zéro */
         if (debut >= tableau.length) {
             return 0;
         }
-
+        /** Appel récursif : on renvoit la valeur du tableau à l'indice debut qu'on
+         * ajoute à l'appel récursif à l'indice debut + 1 */
         return tableau[debut] + somme(tableau, debut + 1);
     }
 
@@ -43,9 +46,12 @@ public class Recursivite {
      * IMPACT EQUIPE : Ethan Wecksteen — Modification du return 0 par return 1 car sinon le résultat est toujours null
      */
     public static long puissance(int base, int exposant) {
+        /** Cas de base : si l'exposant est égale à zéro on renvoit 1 */
         if (exposant == 0) {
             return 1;
         }
+        /** Appel récursif : on renvoit la base multiplié par l'appel à la fonction
+         * puissance à l'exposant - 1 */
         return base * puissance(base, exposant - 1);
     }
 
@@ -55,11 +61,17 @@ public class Recursivite {
      * IMPACT EQUIPE : Ethan Wecksteen — maximum du tableau en recursive
      */
     public static int maximum(int[] tableau, int debut) {
+        /** Cas de base : si l'indice du debut est sur le dernier indice ou en dehors du
+         *tableau alors on renvoit zéro */
         if(debut >= tableau.length) return 0;
+        /** Si l'indice du début est égale à la taille du tableau moins 1 , on renvoit
+         * le tableau à l'indice debut */
         if (debut == tableau.length - 1) {
             return tableau[debut];
         }
-
+        /** Appel récursif : sinon on renvoie le maximum avec math.max entre la valeur
+         * du tableau à l'indice debut et le résultat de la fonction maximum du tableau
+         * avec debut + 1 */
         return Math.max(tableau[debut], maximum(tableau, debut + 1));
     }
     /**
@@ -68,8 +80,15 @@ public class Recursivite {
      * IMPACT EQUIPE : Ethan Wecksteen — Compter le nombre d'occurence d'une valeur dans un tableau.
      */
     public static int compterOccurrences(int[] tableau, int debut, int valeur) {
+        /** Cas de base : si l'indice du debut est sur le dernier indice ou en dehors du
+         *tableau alors on renvoit zéro*/
         if (debut >= tableau.length) return 0;
+        /** Appel récursif : si la valeur du tableau à l'indice debut est égale à l'entier
+         * valeur qui est recherché , on renvoit 1 auquel on ajoute le résultat
+         * de l'appel récursif de la fonction avec debut + 1 */
         if (tableau[debut]==valeur) return 1 + compterOccurrences(tableau,debut+1,valeur);
+        /** Sinon cela veut dire que la valeur du tableau à l'indice début n'est pas égale
+         * à la valeur recherché donc on rappelle la fonction avec début + 1 */
         else return compterOccurrences(tableau , debut+1 , valeur );
     }
 }
