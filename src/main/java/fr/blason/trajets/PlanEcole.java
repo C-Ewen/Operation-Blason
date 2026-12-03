@@ -1,7 +1,6 @@
 package fr.blason.trajets;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -74,19 +73,6 @@ public class PlanEcole {
         return -1;
     }
 
-    /**
-     * Parcours « en profondeur » : fonce le plus loin possible dans une direction avant de revenir (essai de Kevin
-     * pour le plan, mais il ne donne pas le chemin le plus court).
-     */
-    public static Set<String> parcoursEnProfondeur(Map<String, List<String>> plan, String salle, Set<String> visitees) {
-        visitees.add(salle);
-        for (String voisine : voisines(plan, salle)) {
-            if (!visitees.contains(voisine)) {
-                parcoursEnProfondeur(plan, voisine, visitees);
-            }
-        }
-        return new HashSet<>(visitees);
-    }
 
     /**
      * Salles traversées par le chemin le plus court, de depart à arrivee compris ; liste vide si aucun chemin.
