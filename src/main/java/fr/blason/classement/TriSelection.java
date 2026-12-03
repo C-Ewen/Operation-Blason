@@ -51,10 +51,24 @@ public class TriSelection {
      * À COMPLÉTER.
      */
     public static double[] classementDecroissant(double[] moyennes) {
-        for (int i = moyennes.length - 1; i > 0; i--) {
-            int min = indiceDuMinimum(moyennes, i);
-            echanger(moyennes, min, i);
+        /**for (int i = moyennes.length - 1; i > 0; i--) {
+        *    int min = indiceDuMinimum(moyennes, i);
+        *    echanger(moyennes, min, i);
+        *}
+        return moyennes;*/
+
+        double[] copie = moyennes.clone();
+        for (int i = copie.length - 1; i > 0; i--) {
+            int min = 0;
+            for (int j = 1; j <= i; j++) {
+                if (copie[j] < copie[min]) {
+                    min = j;
+                }
+            }
+            double temp = copie[min];
+            copie[min] = copie[i];
+            copie[i] = temp;
         }
-        return moyennes;
+        return copie;
     }
 }
