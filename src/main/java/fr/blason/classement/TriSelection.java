@@ -15,11 +15,11 @@ public class TriSelection {
      */
     public static int indiceDuMinimum(double[] tableau, int debut) {
         int indiceMin = debut;
-            for (int i = debut + 1; i < tableau.length; i++){
-                if (tableau[i] < tableau[indiceMin]) {
-                    indiceMin = i;
-                }
+        for (int i = debut + 1; i < tableau.length; i++) {
+            if (tableau[i] < tableau[indiceMin]) {
+                indiceMin = i;
             }
+        }
         return indiceMin;
     }
 
@@ -51,6 +51,10 @@ public class TriSelection {
      * À COMPLÉTER.
      */
     public static double[] classementDecroissant(double[] moyennes) {
-        return new double[0];
+        for (int i = moyennes.length - 1; i > 0; i--) {
+            int min = indiceDuMinimum(moyennes, i);
+            echanger(moyennes, min, i);
+        }
+        return moyennes;
     }
 }

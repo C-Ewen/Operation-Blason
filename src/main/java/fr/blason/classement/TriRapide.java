@@ -50,9 +50,9 @@ public class TriRapide {
 
         int pivot = liste.get(0);
         List<Integer> reste = liste.subList(1, liste.size());
-        List<Integer> resultat = new ArrayList<>(trier(petits(reste,pivot)));
+        List<Integer> resultat = new ArrayList<>(trier(petits(reste, pivot)));
         resultat.add(pivot);
-        resultat.addAll(trier(grands(reste,pivot)));
+        resultat.addAll(trier(grands(reste, pivot)));
         return resultat;
     }
 
@@ -67,16 +67,16 @@ public class TriRapide {
 
         int pivot = scores.get(0);
         List<Integer> reste = scores.subList(1, scores.size());
-        List<Integer> resultat = new ArrayList<>(trier(petits(reste,pivot)));
+        List<Integer> resultat = new ArrayList<>(trier(petits(reste, pivot)));
         resultat.add(pivot);
-        resultat.addAll(trier(grands(reste,pivot)));
+        resultat.addAll(trier(grands(reste, pivot)));
 
         double mediane = 0;
         if (scores.size() % 2 == 0) {
             mediane = (double) (resultat.get(scores.size() / 2) + resultat.get(scores.size() / 2 - 1)) / 2;
             return mediane;
         } else {
-            mediane = resultat.get(scores.size()/2);
+            mediane = resultat.get(scores.size() / 2);
             return mediane;
         }
     }
@@ -86,6 +86,37 @@ public class TriRapide {
      * À COMPLÉTER.
      */
     public static List<Integer> podium(List<Integer> scores, int n) {
-        return new ArrayList<>();
+        List<Integer> podium = new ArrayList<>();
+        scores = trier(scores);
+
+        if (n == 0) {
+            return List.of();
+        } else if (scores.size() < 3) {
+            for (int valeur : scores) {
+                if (podium.size() < 3) {
+                    if (!podium.contains(valeur))
+                        podium.add(valeur);
+                }
+            }
+            int temp = podium.get(0);
+            podium.set(0, podium.get(1));
+            podium.set(1, temp);
+
+            return podium;
+        } else {
+            for (int valeur : scores) {
+                if (valeur >= mediane(scores) && podium.size() < 3) {
+                    if (!podium.contains(valeur))
+                        podium.add(valeur);
+                }
+            }
+
+            int temp = podium.get(0);
+            podium.set(0, podium.get(2));
+            podium.set(2, temp);
+
+            return podium;
+        }
+
     }
 }
