@@ -16,18 +16,6 @@ public class Groupes {
         return pgcd(b, a % b);
     }
 
-    /**
-     * PGCD « à l'ancienne » : essaie tous les diviseurs en partant du plus petit des deux nombres (écrit par Kevin
-     * avant d'avoir entendu parler d'Euclide).
-     */
-    public static int pgcdLent(int a, int b) {
-        for (int diviseur = Math.min(a, b); diviseur > 1; diviseur--) {
-            if (a % diviseur == 0 && b % diviseur == 0) {
-                return diviseur;
-            }
-        }
-        return 1;
-    }
 
     /**
      * Taille des groupes pour toutes les promotions : le PGCD de tous les effectifs ; 0 si le tableau est vide.

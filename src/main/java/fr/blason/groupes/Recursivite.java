@@ -22,16 +22,6 @@ public class Recursivite {
         return 0;
     }
 
-    /**
-     * Somme des cases avec une boucle (ajoutée par Kevin : « la récursivité, ça me donne mal à la tête »).
-     */
-    public static int sommeAvecBoucle(int[] tableau) {
-        int total = 0;
-        for (int valeur : tableau) {
-            total = total + valeur;
-        }
-        return total;
-    }
 
     /**
      * base à la puissance exposant (exposant positif ou nul) : 2 puissance 10 = 1024.

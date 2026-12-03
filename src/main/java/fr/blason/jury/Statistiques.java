@@ -46,13 +46,6 @@ public class Statistiques {
     }
 
     /**
-     * Moyenne avec un bonus de 2 points pour tout le monde (ajoutée par Kevin, « pour faire plaisir au jury »).
-     */
-    public static double moyenneAvecBonus(double[] notes) {
-        return moyenne(notes) + 2;
-    }
-
-    /**
      * Mention du jury : « Très bien » (16 et plus), « Bien » (14 et plus), « Assez bien » (12 et plus),
      * « Passable » (10 et plus), sinon « Ajourné ».
      */
