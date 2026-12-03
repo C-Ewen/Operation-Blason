@@ -49,6 +49,7 @@ public class TriSelection {
     /**
      * NOUVEAU tableau trié par ordre décroissant (la meilleure moyenne d'abord) ; le tableau reçu n'est pas modifié.
      * À COMPLÉTER.
+     * IMPACT EQUIPE : Ewen - ajout du code de classement de valeurs décroissant.
      */
     public static double[] classementDecroissant(double[] moyennes) {
         /**for (int i = moyennes.length - 1; i > 0; i--) {
