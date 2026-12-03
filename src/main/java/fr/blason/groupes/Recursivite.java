@@ -17,9 +17,14 @@ public class Recursivite {
     /**
      * Somme des cases du tableau à partir de l'indice debut ; 0 s'il ne reste plus de case.
      * À COMPLÉTER.
+     * IMPACT EQUIPE : Ethan Wecksteen — La somme des entier d'un tableau en récursivité
      */
     public static int somme(int[] tableau, int debut) {
-        return 0;
+        if (debut >= tableau.length) {
+            return 0;
+        }
+
+        return tableau[debut] + somme(tableau, debut + 1);
     }
 
     /**
@@ -35,10 +40,11 @@ public class Recursivite {
 
     /**
      * base à la puissance exposant (exposant positif ou nul) : 2 puissance 10 = 1024.
+     * IMPACT EQUIPE : Ethan Wecksteen — Modification du return 0 par return 1 car sinon le résultat est toujours null
      */
     public static long puissance(int base, int exposant) {
         if (exposant == 0) {
-            return 0;
+            return 1;
         }
         return base * puissance(base, exposant - 1);
     }
@@ -46,16 +52,24 @@ public class Recursivite {
     /**
      * Plus grande valeur du tableau à partir de l'indice debut (il reste au moins une case).
      * À COMPLÉTER.
+     * IMPACT EQUIPE : Ethan Wecksteen — maximum du tableau en recursive
      */
     public static int maximum(int[] tableau, int debut) {
-        return 0;
-    }
+        if(debut >= tableau.length) return 0;
+        if (debut == tableau.length - 1) {
+            return tableau[debut];
+        }
 
+        return Math.max(tableau[debut], maximum(tableau, debut + 1));
+    }
     /**
      * Nombre de fois où la valeur apparaît dans le tableau, à partir de l'indice debut.
      * À COMPLÉTER.
+     * IMPACT EQUIPE : Ethan Wecksteen — Compter le nombre d'occurence d'une valeur dans un tableau.
      */
     public static int compterOccurrences(int[] tableau, int debut, int valeur) {
-        return 0;
+        if (debut >= tableau.length) return 0;
+        if (tableau[debut]==valeur) return 1 + compterOccurrences(tableau,debut+1,valeur);
+        else return compterOccurrences(tableau , debut+1 , valeur );
     }
 }
