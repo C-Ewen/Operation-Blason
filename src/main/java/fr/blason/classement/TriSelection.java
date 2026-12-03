@@ -1,7 +1,5 @@
 package fr.blason.classement;
 
-import java.util.Arrays;
-
 /**
  * Lot 2 « Le classement » : classer les moyennes pour le jury, avec le tri par sélection écrit à la main
  * (cours, chapitre 2). Interdit d'utiliser Arrays.sort ou tout autre tri tout fait.
@@ -31,12 +29,6 @@ public class TriSelection {
     public static void trierCroissant(double[] tableau) {
     }
 
-    /**
-     * Tri « express » avec la méthode toute faite de Java (ajouté par Kevin : « pourquoi se fatiguer ? »).
-     */
-    public static void trierAvecJava(double[] tableau) {
-        Arrays.sort(tableau);
-    }
 
     /**
      * NOUVEAU tableau trié par ordre décroissant (la meilleure moyenne d'abord) ; le tableau reçu n'est pas modifié.
