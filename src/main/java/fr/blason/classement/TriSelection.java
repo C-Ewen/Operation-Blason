@@ -1,7 +1,5 @@
 package fr.blason.classement;
 
-import java.util.Arrays;
-
 /**
  * Lot 2 « Le classement » : classer les moyennes pour le jury, avec le tri par sélection écrit à la main
  * (cours, chapitre 2). Interdit d'utiliser Arrays.sort ou tout autre tri tout fait.

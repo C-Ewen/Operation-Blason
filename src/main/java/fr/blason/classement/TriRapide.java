@@ -1,7 +1,6 @@
 package fr.blason.classement;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 /**
